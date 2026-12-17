@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typography & Colors | ColdFleet</title>
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+  <!-- ColdFleet Sidebar -->
+  <aside class="cold-sidebar" id="coldSidebar">
+    <div class="brand-box">
+      <div class="brand-icon"><i class="bi bi-snow2"></i></div>
+      <div class="d-flex flex-column lh-1">
+        <span class="fs-5 fw-bold text-white tracking-wide">COLD<span style="color: #38bdf8;">FLEET</span></span>
+        <small class="text-secondary" style="font-size: 0.65rem;">Cold-Chain Fleet Operating System</small>
+      </div>
+    </div>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Fleet Monitoring</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="index.html"><i class="bi bi-speedometer2"></i><span>Fleet Telemetry</span></a>
+      <a class="nav-link" href="fleet-tracking.html"><i class="bi bi-geo-alt"></i><span>GPS Live Route</span></a>
+      <a class="nav-link" href="shipment-kanban.html"><i class="bi bi-box-seam"></i><span>e-PoD & Dispatch</span></a>
+    </nav>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Management</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="vehicle-list.html"><i class="bi bi-truck"></i><span>Vehicle List</span></a>
+      <a class="nav-link" href="reports.html"><i class="bi bi-bar-chart-line"></i><span>Reports</span></a>
+      <a class="nav-link" href="tracking-portal.html"><i class="bi bi-search"></i><span>Public Waybill Tracker</span></a>
+    </nav>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Documentation</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="getting-started.html"><i class="bi bi-rocket-takeoff"></i><span>Getting Started</span></a>
+      <a class="nav-link" href="elements.html"><i class="bi bi-grid-1x2"></i><span>Elements</span></a>
+      <a class="nav-link" href="icons.html"><i class="bi bi-palette"></i><span>Icons</span></a>
+      <a class="nav-link active" href="typography-colors.html"><i class="bi bi-fonts"></i><span>Typography & Colors</span></a>
+    </nav>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">System</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="settings.html"><i class="bi bi-gear"></i><span>Settings</span></a>
+    </nav>
+    <div class="px-3 py-3 mt-2 border-top border-secondary border-opacity-25">
+      <a class="nav-link px-2" href="login.html"><i class="bi bi-box-arrow-right"></i><span>Log Out</span></a>
+    </div>
+  </aside>
+
+  <!-- Topbar -->
+  <header class="cold-topbar">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm btn-light border d-lg-none" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge text-bg-dark border border-secondary px-2 py-1"><i class="bi bi-shield-check text-info me-1"></i> WHO & GDP Cold-Chain Certified</span>
+        <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i class="bi bi-truck me-1"></i> 28 Fleet Units Operating</span>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <div class="d-none d-md-flex align-items-center gap-2 bg-light px-3 py-1 rounded border">
+        <i class="bi bi-clock-history text-secondary"></i>
+        <span class="fw-semibold small" id="liveClock">14:49:00 WIB</span>
+        <span class="badge" style="background: #0284c7;">Dispatch Center</span>
+      </div>
+      <button class="btn btn-sm btn-outline-secondary js-theme-toggle" type="button" aria-pressed="false" title="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+      <div class="dropdown">
+        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle gap-2 text-reset" data-bs-toggle="dropdown">
+          <div class="avatar-box bg-dark text-white rounded d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; font-size: 0.85rem;">AR</div>
+          <div class="d-none d-sm-block text-start lh-1">
+            <div class="fw-bold small">Arisman, S.Kom</div>
+            <small class="text-muted" style="font-size: 0.7rem;">Head of Fleet Operations</small>
+          </div>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="settings.html"><i class="bi bi-gear me-2"></i>Settings</a></li>
+          <li><a class="dropdown-item" href="getting-started.html"><i class="bi bi-journal-code me-2"></i>Documentation</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="login.html"><i class="bi bi-box-arrow-right me-2"></i>Log Out</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="cold-content">
+    <div class="mb-4">
+      <span class="badge bg-info-subtle text-info mb-2"><i class="bi bi-journal-code me-1"></i> Documentation</span>
+      <h1 class="h4 fw-bold mb-1">Typography & Colors</h1>
+      <p class="text-muted small mb-0">Plus Jakarta Sans (bundled locally, SIL OFL) with the ColdFleet cryo palette. Click any swatch to copy its hex code.</p>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-12 col-xl-7"><div class="telemetry-card h-100">
+        <div class="cf-section-title">Type Scale — Plus Jakarta Sans</div>
+        <div class="cf-type-row"><small class="text-muted">Display / KPI value · 800 · 2.1rem</small><div style="font-size: 2.1rem; font-weight: 800; line-height: 1.1;">−20.4°C Frozen Zone</div></div>
+        <div class="cf-type-row"><small class="text-muted">H1 / Page title · 700 · 1.5rem</small><div style="font-size: 1.5rem; font-weight: 700;">Cold Chain Fleet & Reefer Telemetry</div></div>
+        <div class="cf-type-row"><small class="text-muted">H2 / Section title · 800 · 1.05rem</small><div style="font-size: 1.05rem; font-weight: 800;">Daily Temperature Compliance</div></div>
+        <div class="cf-type-row"><small class="text-muted">Body · 400 · 1rem</small><div>Live monitoring of pharmaceutical cargo and frozen goods temperatures with multi-zone IoT sensors.</div></div>
+        <div class="cf-type-row"><small class="text-muted">Small / Meta · 400 · 0.875rem</small><div style="font-size: 0.875rem;">Standard Target: −22°C to −18°C (OK) · 28 On-Route • 4 Standby Pre-Cooling</div></div>
+        <div class="cf-type-row"><small class="text-muted">Weights</small><div><span style="font-weight: 400;">Regular 400</span> · <span style="font-weight: 500;">Medium 500</span> · <span style="font-weight: 600;">Semibold 600</span> · <span style="font-weight: 700;">Bold 700</span> · <span style="font-weight: 800;">ExtraBold 800</span></div></div>
+      </div></div>
+      <div class="col-12 col-xl-5"><div class="telemetry-card h-100">
+        <div class="cf-section-title">Usage</div>
+        <p class="small">Headings and KPI values use weight 700–800 with tight letter spacing; body text stays 400 for readability on dispatch screens. Numbers in tables and KPI cards use the same family — no separate mono font is bundled, so the template stays light and fully offline.</p>
+        <p class="small mb-2">Rebrand the palette from one place:</p>
+        <div class="cf-codeblock"><code>:root {
+  --fleet-navy: #0a192f;
+  --cryo-blue: #0284c7;
+  --cryo-cyan: #38bdf8;
+}</code></div>
+        <p class="small text-muted mt-2 mb-0">SCSS users edit <code>src/scss/_variables.scss</code> instead — see Getting Started.</p>
+      </div></div>
+    </div>
+    <div class="telemetry-card">
+      <div class="cf-section-title mb-3">Color Palette</div>
+      <div class="row g-3">
+        <div class="col-6 col-md-4 col-xl-3"><div class="cf-swatch" data-hex="#0a192f" title="Click to copy hex"><div class="cf-swatch-color" style="background: #0a192f;"></div><div class="cf-swatch-meta"><div class="fw-bold">Fleet Navy</div><code>#0a192f</code><div class="text-muted small">Sidebar & hero background</div></div></div></div>
+        <div class="col-6 col-md-4 col-xl-3"><div class="cf-swatch" data-hex="#112240" title="Click to copy hex"><div class="cf-swatch-color" style="background: #112240;"></div><div class="cf-swatch-meta"><div class="fw-bold">Fleet Surface</div><code>#112240</code><div class="text-muted small">Dark card surface</div></div></div></div>
+        <div class="col-6 col-md-4 col-xl-3"><div class="cf-swatch" data-hex="#0284c7" title="Click to copy hex"><div class="cf-swatch-color" style="background: #0284c7;"></div><div class="cf-swatch-meta"><div class="fw-bold">Cryo Blue</div><code>#0284c7</code><div class="text-muted small">Primary action</div></div></div></div>
+        <div class="col-6 col-md-4 col-xl-3"><div class="cf-swatch" data-hex="#38bdf8" title="Click to copy hex"><div class="cf-swatch-color" style="background: #38bdf8;"></div><div class="cf-swatch-meta"><div class="fw-bold">Cryo Cyan</div><code>#38bdf8</code><div class="text-muted small">Accent & route line</div></div></div></div>
+        <div class="col-6 col-md-4 col-xl-3"><div class="cf-swatch" data-hex="#10b981" title="Click to copy hex"><div class="cf-swatch-color" style="background: #10b981;"></div><div class="cf-swatch-meta"><div class="fw-bold">Reefer Green</div><code>#10b981</code><div class="text-muted small">OK / chilled</div></div></div></div>
+        <div class="col-6 col-md-4 col-xl-3"><div class="cf-swatch" data-hex="#f59e0b" title="Click to copy hex"><div class="cf-swatch-color" style="background: #f59e0b;"></div><div class="cf-swatch-meta"><div class="fw-bold">Alert Amber</div><code>#f59e0b</code><div class="text-muted small">Warning</div></div></div></div>
+        <div class="col-6 col-md-4 col-xl-3"><div class="cf-swatch" data-hex="#ef4444" title="Click to copy hex"><div class="cf-swatch-color" style="background: #ef4444;"></div><div class="cf-swatch-meta"><div class="fw-bold">Alarm Red</div><code>#ef4444</code><div class="text-muted small">Critical</div></div></div></div>
+        <div class="col-6 col-md-4 col-xl-3"><div class="cf-swatch" data-hex="#f8fafc" title="Click to copy hex"><div class="cf-swatch-color" style="background: #f8fafc;"></div><div class="cf-swatch-meta"><div class="fw-bold">Background</div><code>#f8fafc</code><div class="text-muted small">Light page background</div></div></div></div>
+        <div class="col-6 col-md-4 col-xl-3"><div class="cf-swatch" data-hex="#ffffff" title="Click to copy hex"><div class="cf-swatch-color" style="background: #ffffff;"></div><div class="cf-swatch-meta"><div class="fw-bold">Card</div><code>#ffffff</code><div class="text-muted small">Light card</div></div></div></div>
+        <div class="col-6 col-md-4 col-xl-3"><div class="cf-swatch" data-hex="#1e293b" title="Click to copy hex"><div class="cf-swatch-color" style="background: #1e293b;"></div><div class="cf-swatch-meta"><div class="fw-bold">Text</div><code>#1e293b</code><div class="text-muted small">Light body text</div></div></div></div>
+        <div class="col-6 col-md-4 col-xl-3"><div class="cf-swatch" data-hex="#64748b" title="Click to copy hex"><div class="cf-swatch-color" style="background: #64748b;"></div><div class="cf-swatch-meta"><div class="fw-bold">Muted</div><code>#64748b</code><div class="text-muted small">Secondary text</div></div></div></div>
+        <div class="col-6 col-md-4 col-xl-3"><div class="cf-swatch" data-hex="#e2e8f0" title="Click to copy hex"><div class="cf-swatch-color" style="background: #e2e8f0;"></div><div class="cf-swatch-meta"><div class="fw-bold">Border</div><code>#e2e8f0</code><div class="text-muted small">Light borders</div></div></div></div>
+        <div class="col-6 col-md-4 col-xl-3"><div class="cf-swatch" data-hex="#0a1626" title="Click to copy hex"><div class="cf-swatch-color" style="background: #0a1626;"></div><div class="cf-swatch-meta"><div class="fw-bold">Dark Background</div><code>#0a1626</code><div class="text-muted small">Dark page background</div></div></div></div>
+        <div class="col-6 col-md-4 col-xl-3"><div class="cf-swatch" data-hex="#112240" title="Click to copy hex"><div class="cf-swatch-color" style="background: #112240;"></div><div class="cf-swatch-meta"><div class="fw-bold">Dark Card</div><code>#112240</code><div class="text-muted small">Dark card</div></div></div></div>
+        <div class="col-6 col-md-4 col-xl-3"><div class="cf-swatch" data-hex="#e6eef8" title="Click to copy hex"><div class="cf-swatch-color" style="background: #e6eef8;"></div><div class="cf-swatch-meta"><div class="fw-bold">Dark Text</div><code>#e6eef8</code><div class="text-muted small">Dark body text</div></div></div></div>
+        <div class="col-6 col-md-4 col-xl-3"><div class="cf-swatch" data-hex="#a8bdd4" title="Click to copy hex"><div class="cf-swatch-color" style="background: #a8bdd4;"></div><div class="cf-swatch-meta"><div class="fw-bold">Dark Muted</div><code>#a8bdd4</code><div class="text-muted small">Dark secondary text</div></div></div></div>
+        <div class="col-6 col-md-4 col-xl-3"><div class="cf-swatch" data-hex="#24365a" title="Click to copy hex"><div class="cf-swatch-color" style="background: #24365a;"></div><div class="cf-swatch-meta"><div class="fw-bold">Dark Border</div><code>#24365a</code><div class="text-muted small">Dark borders</div></div></div></div>
+      </div>
+    </div>
+    <div class="cf-toast-zone"><div class="toast align-items-center text-bg-success border-0" id="hexToast" role="alert"><div class="d-flex"><div class="toast-body" id="hexToastBody">Copied.</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div></div>
+
+  </main>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.querySelectorAll('.cf-swatch').forEach(s => s.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(s.dataset.hex); } catch (e) {}
+      document.getElementById('hexToastBody').textContent = 'Copied hex: ' + s.dataset.hex;
+      bootstrap.Toast.getOrCreateInstance(document.getElementById('hexToast')).show();
+    }));
+  </script>
+</body>
+</html>

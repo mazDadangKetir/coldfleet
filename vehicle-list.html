@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vehicle List | ColdFleet</title>
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+  <!-- ColdFleet Sidebar -->
+  <aside class="cold-sidebar" id="coldSidebar">
+    <div class="brand-box">
+      <div class="brand-icon"><i class="bi bi-snow2"></i></div>
+      <div class="d-flex flex-column lh-1">
+        <span class="fs-5 fw-bold text-white tracking-wide">COLD<span style="color: #38bdf8;">FLEET</span></span>
+        <small class="text-secondary" style="font-size: 0.65rem;">Cold-Chain Fleet Operating System</small>
+      </div>
+    </div>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Fleet Monitoring</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="index.html"><i class="bi bi-speedometer2"></i><span>Fleet Telemetry</span></a>
+      <a class="nav-link" href="fleet-tracking.html"><i class="bi bi-geo-alt"></i><span>GPS Live Route</span></a>
+      <a class="nav-link" href="shipment-kanban.html"><i class="bi bi-box-seam"></i><span>e-PoD & Dispatch</span></a>
+    </nav>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Management</div>
+    <nav class="nav flex-column">
+      <a class="nav-link active" href="vehicle-list.html"><i class="bi bi-truck"></i><span>Vehicle List</span></a>
+      <a class="nav-link" href="reports.html"><i class="bi bi-bar-chart-line"></i><span>Reports</span></a>
+      <a class="nav-link" href="tracking-portal.html"><i class="bi bi-search"></i><span>Public Waybill Tracker</span></a>
+    </nav>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Documentation</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="getting-started.html"><i class="bi bi-rocket-takeoff"></i><span>Getting Started</span></a>
+      <a class="nav-link" href="elements.html"><i class="bi bi-grid-1x2"></i><span>Elements</span></a>
+      <a class="nav-link" href="icons.html"><i class="bi bi-palette"></i><span>Icons</span></a>
+      <a class="nav-link" href="typography-colors.html"><i class="bi bi-fonts"></i><span>Typography & Colors</span></a>
+    </nav>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">System</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="settings.html"><i class="bi bi-gear"></i><span>Settings</span></a>
+    </nav>
+    <div class="px-3 py-3 mt-2 border-top border-secondary border-opacity-25">
+      <a class="nav-link px-2" href="login.html"><i class="bi bi-box-arrow-right"></i><span>Log Out</span></a>
+    </div>
+  </aside>
+
+  <!-- Topbar -->
+  <header class="cold-topbar">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm btn-light border d-lg-none" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge text-bg-dark border border-secondary px-2 py-1"><i class="bi bi-shield-check text-info me-1"></i> WHO & GDP Cold-Chain Certified</span>
+        <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i class="bi bi-truck me-1"></i> 28 Fleet Units Operating</span>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <div class="d-none d-md-flex align-items-center gap-2 bg-light px-3 py-1 rounded border">
+        <i class="bi bi-clock-history text-secondary"></i>
+        <span class="fw-semibold small" id="liveClock">14:49:00 WIB</span>
+        <span class="badge" style="background: #0284c7;">Dispatch Center</span>
+      </div>
+      <button class="btn btn-sm btn-outline-secondary js-theme-toggle" type="button" aria-pressed="false" title="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+      <div class="dropdown">
+        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle gap-2 text-reset" data-bs-toggle="dropdown">
+          <div class="avatar-box bg-dark text-white rounded d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; font-size: 0.85rem;">AR</div>
+          <div class="d-none d-sm-block text-start lh-1">
+            <div class="fw-bold small">Arisman, S.Kom</div>
+            <small class="text-muted" style="font-size: 0.7rem;">Head of Fleet Operations</small>
+          </div>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="settings.html"><i class="bi bi-gear me-2"></i>Settings</a></li>
+          <li><a class="dropdown-item" href="getting-started.html"><i class="bi bi-journal-code me-2"></i>Documentation</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="login.html"><i class="bi bi-box-arrow-right me-2"></i>Log Out</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="cold-content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+      <div>
+        <h1 class="h4 fw-bold mb-1">Vehicle List</h1>
+        <p class="text-muted small mb-0">All 32 reefer units with live zone temperature, status, driver, and route.</p>
+      </div>
+      <a href="fleet-tracking.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-geo-alt me-1"></i> Open GPS Live Route</a>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-sm-6 col-xl-3"><div class="telemetry-card"><div class="d-flex justify-content-between align-items-center mb-2"><span class="text-muted small fw-bold">TOTAL REEFER TRUCKS</span><span class="badge bg-primary-subtle text-primary"><i class="bi bi-truck"></i> Fleet</span></div><div class="kpi-value">32 <span class="kpi-unit">Unit</span></div><small class="text-muted">Thermo King & Carrier reefer units</small></div></div>
+      <div class="col-12 col-sm-6 col-xl-3"><div class="telemetry-card"><div class="d-flex justify-content-between align-items-center mb-2"><span class="text-muted small fw-bold">ON-ROUTE</span><span class="temp-badge chilled">Delivering</span></div><div class="kpi-value">28 <span class="kpi-unit">Unit</span></div><small class="text-success"><i class="bi bi-check-circle me-1"></i>87.5% fleet utilization</small></div></div>
+      <div class="col-12 col-sm-6 col-xl-3"><div class="telemetry-card"><div class="d-flex justify-content-between align-items-center mb-2"><span class="text-muted small fw-bold">PRE-COOLING / STANDBY</span><span class="temp-badge deep-frozen">At Hub</span></div><div class="kpi-value">4 <span class="kpi-unit">Unit</span></div><small class="text-muted">3 pre-cooling, 1 standby at Marunda hub</small></div></div>
+      <div class="col-12 col-sm-6 col-xl-3"><div class="telemetry-card"><div class="d-flex justify-content-between align-items-center mb-2"><span class="text-muted small fw-bold">OPEN ALERTS</span><span class="temp-badge critical">Action</span></div><div class="kpi-value">1 <span class="kpi-unit">Unit</span></div><small class="text-danger"><i class="bi bi-exclamation-triangle me-1"></i>TRK-805 door open, temp rising</small></div></div>
+    </div>
+
+    <div class="telemetry-card">
+      <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+        <div class="input-group" style="max-width: 320px;">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input type="search" class="form-control" id="vehicleSearch" placeholder="Search vehicle, driver, route…">
+        </div>
+        <div class="d-flex gap-2 flex-wrap" id="vehicleFilters">
+          <button class="btn btn-sm btn-primary" data-filter="All">All</button>
+          <button class="btn btn-sm btn-outline-secondary" data-filter="On-Route">On-Route</button>
+          <button class="btn btn-sm btn-outline-secondary" data-filter="Pre-Cooling">Pre-Cooling</button>
+          <button class="btn btn-sm btn-outline-secondary" data-filter="Standby">Standby</button>
+          <button class="btn btn-sm btn-outline-secondary" data-filter="Alert">Alert</button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle vehicle-table mb-0">
+          <thead><tr><th>Vehicle</th><th>Reefer Unit</th><th>Cargo Zone</th><th>Temperature</th><th>Status</th><th>Driver</th><th>Route</th><th>ETA</th></tr></thead>
+          <tbody id="vehicleRows"></tbody>
+        </table>
+      </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+        <small class="text-muted" id="vehicleCount"></small>
+        <nav><ul class="pagination pagination-sm mb-0" id="vehiclePager"></ul></nav>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Vehicle list: client-side search, status filter, and pagination over
+    // the fleet sample. Replace VEHICLES with your fleet API response.
+    const VEHICLES = [{"id": "TRK-801", "zone": "Frozen", "zoneClass": "deep-frozen", "temp": "-21.4\u00b0C", "status": "On-Route", "driver": "Surya Atmaja", "route": "Marunda \u2192 BSD Retail", "eta": "14:00 WIB", "unit": "Thermo King V-500"}, {"id": "TRK-802", "zone": "Chilled", "zoneClass": "chilled", "temp": "+3.3\u00b0C", "status": "On-Route", "driver": "Budi Santoso", "route": "Cikarang \u2192 Karawang DC", "eta": "15:07 WIB", "unit": "Carrier Transicold"}, {"id": "TRK-803", "zone": "Frozen", "zoneClass": "deep-frozen", "temp": "-20.2\u00b0C", "status": "On-Route", "driver": "Andi Wijaya", "route": "Marunda \u2192 Cibitung Coldstore", "eta": "16:14 WIB", "unit": "Mitsu Diesel Reefer"}, {"id": "TRK-804", "zone": "Chilled", "zoneClass": "chilled", "temp": "+4.7\u00b0C", "status": "On-Route", "driver": "Rudi Hartono", "route": "Tangerang \u2192 Serang Outlet", "eta": "17:21 WIB", "unit": "Thermo King T-800"}, {"id": "TRK-805", "zone": "Frozen", "zoneClass": "deep-frozen", "temp": "+6.1\u00b0C", "status": "Alert", "driver": "Dedi Kurniawan", "route": "Bekasi \u2192 Bogor Fresh Mart", "eta": "18:28 WIB", "unit": "Thermo King V-500"}, {"id": "TRK-806", "zone": "Chilled", "zoneClass": "chilled", "temp": "+3.3\u00b0C", "status": "On-Route", "driver": "Agus Salim", "route": "Marunda \u2192 Depok Pharmacy Hub", "eta": "19:35 WIB", "unit": "Carrier Transicold"}, {"id": "TRK-807", "zone": "Frozen", "zoneClass": "deep-frozen", "temp": "-20.8\u00b0C", "status": "On-Route", "driver": "Joko Prasetyo", "route": "Cikupa \u2192 Jakarta Timur DC", "eta": "14:42 WIB", "unit": "Mitsu Diesel Reefer"}, {"id": "TRK-808", "zone": "Chilled", "zoneClass": "chilled", "temp": "+4.7\u00b0C", "status": "On-Route", "driver": "Bambang Sutrisno", "route": "Marunda \u2192 Kelapa Gading Retail", "eta": "15:49 WIB", "unit": "Thermo King T-800"}, {"id": "TRK-809", "zone": "Frozen", "zoneClass": "deep-frozen", "temp": "-19.6\u00b0C", "status": "On-Route", "driver": "Hendra Gunawan", "route": "Marunda \u2192 BSD Retail", "eta": "16:56 WIB", "unit": "Thermo King V-500"}, {"id": "TRK-810", "zone": "Chilled", "zoneClass": "chilled", "temp": "+3.3\u00b0C", "status": "On-Route", "driver": "Yusuf Ramadhan", "route": "Cikarang \u2192 Karawang DC", "eta": "17:03 WIB", "unit": "Carrier Transicold"}, {"id": "TRK-811", "zone": "Frozen", "zoneClass": "deep-frozen", "temp": "-21.4\u00b0C", "status": "On-Route", "driver": "Fajar Nugroho", "route": "Marunda \u2192 Cibitung Coldstore", "eta": "18:10 WIB", "unit": "Mitsu Diesel Reefer"}, {"id": "TRK-812", "zone": "Chilled", "zoneClass": "chilled", "temp": "+4.7\u00b0C", "status": "On-Route", "driver": "Eko Purnomo", "route": "Tangerang \u2192 Serang Outlet", "eta": "19:17 WIB", "unit": "Thermo King T-800"}, {"id": "TRK-813", "zone": "Frozen", "zoneClass": "deep-frozen", "temp": "-20.2\u00b0C", "status": "On-Route", "driver": "Rian Saputra", "route": "Bekasi \u2192 Bogor Fresh Mart", "eta": "14:24 WIB", "unit": "Thermo King V-500"}, {"id": "TRK-814", "zone": "Chilled", "zoneClass": "chilled", "temp": "+3.3\u00b0C", "status": "On-Route", "driver": "Dimas Aditya", "route": "Marunda \u2192 Depok Pharmacy Hub", "eta": "15:31 WIB", "unit": "Carrier Transicold"}, {"id": "TRK-815", "zone": "Frozen", "zoneClass": "deep-frozen", "temp": "-19.0\u00b0C", "status": "On-Route", "driver": "Ilham Fauzi", "route": "Cikupa \u2192 Jakarta Timur DC", "eta": "16:38 WIB", "unit": "Mitsu Diesel Reefer"}, {"id": "TRK-816", "zone": "Chilled", "zoneClass": "chilled", "temp": "+4.7\u00b0C", "status": "On-Route", "driver": "Rizky Ramadhan", "route": "Marunda \u2192 Kelapa Gading Retail", "eta": "17:45 WIB", "unit": "Thermo King T-800"}, {"id": "TRK-817", "zone": "Frozen", "zoneClass": "deep-frozen", "temp": "-20.8\u00b0C", "status": "On-Route", "driver": "Surya Atmaja", "route": "Marunda \u2192 BSD Retail", "eta": "18:52 WIB", "unit": "Thermo King V-500"}, {"id": "TRK-818", "zone": "Chilled", "zoneClass": "chilled", "temp": "+3.3\u00b0C", "status": "On-Route", "driver": "Budi Santoso", "route": "Cikarang \u2192 Karawang DC", "eta": "19:59 WIB", "unit": "Carrier Transicold"}, {"id": "TRK-819", "zone": "Frozen", "zoneClass": "deep-frozen", "temp": "-19.6\u00b0C", "status": "On-Route", "driver": "Andi Wijaya", "route": "Marunda \u2192 Cibitung Coldstore", "eta": "14:06 WIB", "unit": "Mitsu Diesel Reefer"}, {"id": "TRK-820", "zone": "Chilled", "zoneClass": "chilled", "temp": "+4.7\u00b0C", "status": "On-Route", "driver": "Rudi Hartono", "route": "Tangerang \u2192 Serang Outlet", "eta": "15:13 WIB", "unit": "Thermo King T-800"}, {"id": "TRK-821", "zone": "Frozen", "zoneClass": "deep-frozen", "temp": "-21.4\u00b0C", "status": "On-Route", "driver": "Dedi Kurniawan", "route": "Bekasi \u2192 Bogor Fresh Mart", "eta": "16:20 WIB", "unit": "Thermo King V-500"}, {"id": "TRK-822", "zone": "Chilled", "zoneClass": "chilled", "temp": "+3.3\u00b0C", "status": "On-Route", "driver": "Agus Salim", "route": "Marunda \u2192 Depok Pharmacy Hub", "eta": "17:27 WIB", "unit": "Carrier Transicold"}, {"id": "TRK-823", "zone": "Frozen", "zoneClass": "deep-frozen", "temp": "-20.2\u00b0C", "status": "On-Route", "driver": "Joko Prasetyo", "route": "Cikupa \u2192 Jakarta Timur DC", "eta": "18:34 WIB", "unit": "Mitsu Diesel Reefer"}, {"id": "TRK-824", "zone": "Chilled", "zoneClass": "chilled", "temp": "+4.7\u00b0C", "status": "On-Route", "driver": "Bambang Sutrisno", "route": "Marunda \u2192 Kelapa Gading Retail", "eta": "19:41 WIB", "unit": "Thermo King T-800"}, {"id": "TRK-825", "zone": "Frozen", "zoneClass": "deep-frozen", "temp": "-19.0\u00b0C", "status": "On-Route", "driver": "Hendra Gunawan", "route": "Marunda \u2192 BSD Retail", "eta": "14:48 WIB", "unit": "Thermo King V-500"}, {"id": "TRK-826", "zone": "Chilled", "zoneClass": "chilled", "temp": "+3.3\u00b0C", "status": "On-Route", "driver": "Yusuf Ramadhan", "route": "Cikarang \u2192 Karawang DC", "eta": "15:55 WIB", "unit": "Carrier Transicold"}, {"id": "TRK-827", "zone": "Frozen", "zoneClass": "deep-frozen", "temp": "-20.8\u00b0C", "status": "On-Route", "driver": "Fajar Nugroho", "route": "Marunda \u2192 Cibitung Coldstore", "eta": "16:02 WIB", "unit": "Mitsu Diesel Reefer"}, {"id": "TRK-828", "zone": "Chilled", "zoneClass": "chilled", "temp": "+4.7\u00b0C", "status": "On-Route", "driver": "Eko Purnomo", "route": "Tangerang \u2192 Serang Outlet", "eta": "17:09 WIB", "unit": "Thermo King T-800"}, {"id": "TRK-829", "zone": "Frozen", "zoneClass": "deep-frozen", "temp": "-19.6\u00b0C", "status": "Pre-Cooling", "driver": "Rian Saputra", "route": "Bekasi \u2192 Bogor Fresh Mart", "eta": "18:16 WIB", "unit": "Thermo King V-500"}, {"id": "TRK-830", "zone": "Chilled", "zoneClass": "chilled", "temp": "+3.3\u00b0C", "status": "Pre-Cooling", "driver": "Dimas Aditya", "route": "Marunda \u2192 Depok Pharmacy Hub", "eta": "19:23 WIB", "unit": "Carrier Transicold"}, {"id": "TRK-831", "zone": "Frozen", "zoneClass": "deep-frozen", "temp": "-21.4\u00b0C", "status": "Standby", "driver": "Ilham Fauzi", "route": "Cikupa \u2192 Jakarta Timur DC", "eta": "14:30 WIB", "unit": "Mitsu Diesel Reefer"}, {"id": "TRK-832", "zone": "Chilled", "zoneClass": "chilled", "temp": "+4.7\u00b0C", "status": "Standby", "driver": "Rizky Ramadhan", "route": "Marunda \u2192 Kelapa Gading Retail", "eta": "15:37 WIB", "unit": "Thermo King T-800"}];
+    const STATUS_BADGE = {"On-Route": "bg-success-subtle text-success", "Pre-Cooling": "bg-info-subtle text-info", "Standby": "bg-secondary-subtle text-secondary", "Alert": "bg-danger-subtle text-danger"};
+    const PER_PAGE = 8;
+    let vFilter = 'All', vQuery = '', vPage = 1;
+    const rowsEl = document.getElementById('vehicleRows');
+    const countEl = document.getElementById('vehicleCount');
+    const pagerEl = document.getElementById('vehiclePager');
+    function filteredVehicles() {
+      return VEHICLES.filter(v =>
+        (vFilter === 'All' || v.status === vFilter) &&
+        (v.id + ' ' + v.driver + ' ' + v.route + ' ' + v.unit).toLowerCase().includes(vQuery));
+    }
+    function renderVehicles() {
+      const list = filteredVehicles();
+      const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+      if (vPage > pages) vPage = pages;
+      const slice = list.slice((vPage - 1) * PER_PAGE, vPage * PER_PAGE);
+      rowsEl.innerHTML = slice.map(v => `<tr>
+        <td class="fw-bold">${v.id}</td><td>${v.unit}</td>
+        <td><span class="temp-badge ${v.zoneClass}">${v.zone}</span></td>
+        <td class="fw-semibold">${v.temp}</td>
+        <td><span class="badge ${STATUS_BADGE[v.status]}">${v.status}</span></td>
+        <td>${v.driver}</td><td>${v.route}</td><td>${v.eta}</td></tr>`).join('')
+        || '<tr><td colspan="8" class="text-center text-muted py-4">No vehicles match your search.</td></tr>';
+      countEl.textContent = `Showing ${slice.length} of ${list.length} vehicles (fleet total 32)`;
+      pagerEl.innerHTML = Array.from({ length: pages }, (_, i) =>
+        `<li class="page-item ${i + 1 === vPage ? 'active' : ''}"><button class="page-link" data-page="${i + 1}">${i + 1}</button></li>`).join('');
+      pagerEl.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => { vPage = +b.dataset.page; renderVehicles(); }));
+    }
+    document.getElementById('vehicleSearch').addEventListener('input', e => { vQuery = e.target.value.trim().toLowerCase(); vPage = 1; renderVehicles(); });
+    document.querySelectorAll('#vehicleFilters [data-filter]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#vehicleFilters [data-filter]').forEach(x => x.className = 'btn btn-sm btn-outline-secondary');
+      b.className = 'btn btn-sm btn-primary';
+      vFilter = b.dataset.filter; vPage = 1; renderVehicles();
+    }));
+    renderVehicles();
+  </script>
+</body>
+</html>

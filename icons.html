@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Icons | ColdFleet</title>
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+  <!-- ColdFleet Sidebar -->
+  <aside class="cold-sidebar" id="coldSidebar">
+    <div class="brand-box">
+      <div class="brand-icon"><i class="bi bi-snow2"></i></div>
+      <div class="d-flex flex-column lh-1">
+        <span class="fs-5 fw-bold text-white tracking-wide">COLD<span style="color: #38bdf8;">FLEET</span></span>
+        <small class="text-secondary" style="font-size: 0.65rem;">Cold-Chain Fleet Operating System</small>
+      </div>
+    </div>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Fleet Monitoring</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="index.html"><i class="bi bi-speedometer2"></i><span>Fleet Telemetry</span></a>
+      <a class="nav-link" href="fleet-tracking.html"><i class="bi bi-geo-alt"></i><span>GPS Live Route</span></a>
+      <a class="nav-link" href="shipment-kanban.html"><i class="bi bi-box-seam"></i><span>e-PoD & Dispatch</span></a>
+    </nav>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Management</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="vehicle-list.html"><i class="bi bi-truck"></i><span>Vehicle List</span></a>
+      <a class="nav-link" href="reports.html"><i class="bi bi-bar-chart-line"></i><span>Reports</span></a>
+      <a class="nav-link" href="tracking-portal.html"><i class="bi bi-search"></i><span>Public Waybill Tracker</span></a>
+    </nav>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Documentation</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="getting-started.html"><i class="bi bi-rocket-takeoff"></i><span>Getting Started</span></a>
+      <a class="nav-link" href="elements.html"><i class="bi bi-grid-1x2"></i><span>Elements</span></a>
+      <a class="nav-link active" href="icons.html"><i class="bi bi-palette"></i><span>Icons</span></a>
+      <a class="nav-link" href="typography-colors.html"><i class="bi bi-fonts"></i><span>Typography & Colors</span></a>
+    </nav>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">System</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="settings.html"><i class="bi bi-gear"></i><span>Settings</span></a>
+    </nav>
+    <div class="px-3 py-3 mt-2 border-top border-secondary border-opacity-25">
+      <a class="nav-link px-2" href="login.html"><i class="bi bi-box-arrow-right"></i><span>Log Out</span></a>
+    </div>
+  </aside>
+
+  <!-- Topbar -->
+  <header class="cold-topbar">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm btn-light border d-lg-none" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge text-bg-dark border border-secondary px-2 py-1"><i class="bi bi-shield-check text-info me-1"></i> WHO & GDP Cold-Chain Certified</span>
+        <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i class="bi bi-truck me-1"></i> 28 Fleet Units Operating</span>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <div class="d-none d-md-flex align-items-center gap-2 bg-light px-3 py-1 rounded border">
+        <i class="bi bi-clock-history text-secondary"></i>
+        <span class="fw-semibold small" id="liveClock">14:49:00 WIB</span>
+        <span class="badge" style="background: #0284c7;">Dispatch Center</span>
+      </div>
+      <button class="btn btn-sm btn-outline-secondary js-theme-toggle" type="button" aria-pressed="false" title="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+      <div class="dropdown">
+        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle gap-2 text-reset" data-bs-toggle="dropdown">
+          <div class="avatar-box bg-dark text-white rounded d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; font-size: 0.85rem;">AR</div>
+          <div class="d-none d-sm-block text-start lh-1">
+            <div class="fw-bold small">Arisman, S.Kom</div>
+            <small class="text-muted" style="font-size: 0.7rem;">Head of Fleet Operations</small>
+          </div>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="settings.html"><i class="bi bi-gear me-2"></i>Settings</a></li>
+          <li><a class="dropdown-item" href="getting-started.html"><i class="bi bi-journal-code me-2"></i>Documentation</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="login.html"><i class="bi bi-box-arrow-right me-2"></i>Log Out</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="cold-content">
+    <div class="mb-4">
+      <span class="badge bg-info-subtle text-info mb-2"><i class="bi bi-journal-code me-1"></i> Documentation</span>
+      <h1 class="h4 fw-bold mb-1">Icons</h1>
+      <p class="text-muted small mb-0">Bootstrap Icons 1.11.3, bundled locally — no CDN. Click any tile to copy its class name. Use icons as <code>&lt;i class="bi bi-truck"&gt;&lt;/i&gt;</code>.</p>
+    </div>
+
+    <div class="telemetry-card mb-3">
+      <div class="input-group" style="max-width: 420px;">
+        <span class="input-group-text"><i class="bi bi-search"></i></span>
+        <input type="search" class="form-control" id="iconSearch" placeholder="Search 124 icons…">
+      </div>
+      <small class="text-muted d-block mt-2" id="iconCount"></small>
+    </div>
+    <div class="cf-icon-grid" id="iconGrid">
+        <div class="cf-icon-tile" data-icon="bi-snow2" title="Click to copy class name"><i class="bi bi-snow2"></i><code>bi-snow2</code></div>
+        <div class="cf-icon-tile" data-icon="bi-snow" title="Click to copy class name"><i class="bi bi-snow"></i><code>bi-snow</code></div>
+        <div class="cf-icon-tile" data-icon="bi-cloud-snow" title="Click to copy class name"><i class="bi bi-cloud-snow"></i><code>bi-cloud-snow</code></div>
+        <div class="cf-icon-tile" data-icon="bi-thermometer-snow" title="Click to copy class name"><i class="bi bi-thermometer-snow"></i><code>bi-thermometer-snow</code></div>
+        <div class="cf-icon-tile" data-icon="bi-thermometer-half" title="Click to copy class name"><i class="bi bi-thermometer-half"></i><code>bi-thermometer-half</code></div>
+        <div class="cf-icon-tile" data-icon="bi-thermometer" title="Click to copy class name"><i class="bi bi-thermometer"></i><code>bi-thermometer</code></div>
+        <div class="cf-icon-tile" data-icon="bi-thermometer-low" title="Click to copy class name"><i class="bi bi-thermometer-low"></i><code>bi-thermometer-low</code></div>
+        <div class="cf-icon-tile" data-icon="bi-thermometer-high" title="Click to copy class name"><i class="bi bi-thermometer-high"></i><code>bi-thermometer-high</code></div>
+        <div class="cf-icon-tile" data-icon="bi-speedometer2" title="Click to copy class name"><i class="bi bi-speedometer2"></i><code>bi-speedometer2</code></div>
+        <div class="cf-icon-tile" data-icon="bi-geo-alt" title="Click to copy class name"><i class="bi bi-geo-alt"></i><code>bi-geo-alt</code></div>
+        <div class="cf-icon-tile" data-icon="bi-geo-alt-fill" title="Click to copy class name"><i class="bi bi-geo-alt-fill"></i><code>bi-geo-alt-fill</code></div>
+        <div class="cf-icon-tile" data-icon="bi-pin-map" title="Click to copy class name"><i class="bi bi-pin-map"></i><code>bi-pin-map</code></div>
+        <div class="cf-icon-tile" data-icon="bi-map" title="Click to copy class name"><i class="bi bi-map"></i><code>bi-map</code></div>
+        <div class="cf-icon-tile" data-icon="bi-compass" title="Click to copy class name"><i class="bi bi-compass"></i><code>bi-compass</code></div>
+        <div class="cf-icon-tile" data-icon="bi-signpost-2" title="Click to copy class name"><i class="bi bi-signpost-2"></i><code>bi-signpost-2</code></div>
+        <div class="cf-icon-tile" data-icon="bi-truck" title="Click to copy class name"><i class="bi bi-truck"></i><code>bi-truck</code></div>
+        <div class="cf-icon-tile" data-icon="bi-box-seam" title="Click to copy class name"><i class="bi bi-box-seam"></i><code>bi-box-seam</code></div>
+        <div class="cf-icon-tile" data-icon="bi-box" title="Click to copy class name"><i class="bi bi-box"></i><code>bi-box</code></div>
+        <div class="cf-icon-tile" data-icon="bi-boxes" title="Click to copy class name"><i class="bi bi-boxes"></i><code>bi-boxes</code></div>
+        <div class="cf-icon-tile" data-icon="bi-box-arrow-up-right" title="Click to copy class name"><i class="bi bi-box-arrow-up-right"></i><code>bi-box-arrow-up-right</code></div>
+        <div class="cf-icon-tile" data-icon="bi-search" title="Click to copy class name"><i class="bi bi-search"></i><code>bi-search</code></div>
+        <div class="cf-icon-tile" data-icon="bi-journal-code" title="Click to copy class name"><i class="bi bi-journal-code"></i><code>bi-journal-code</code></div>
+        <div class="cf-icon-tile" data-icon="bi-list" title="Click to copy class name"><i class="bi bi-list"></i><code>bi-list</code></div>
+        <div class="cf-icon-tile" data-icon="bi-shield-check" title="Click to copy class name"><i class="bi bi-shield-check"></i><code>bi-shield-check</code></div>
+        <div class="cf-icon-tile" data-icon="bi-shield" title="Click to copy class name"><i class="bi bi-shield"></i><code>bi-shield</code></div>
+        <div class="cf-icon-tile" data-icon="bi-shield-lock" title="Click to copy class name"><i class="bi bi-shield-lock"></i><code>bi-shield-lock</code></div>
+        <div class="cf-icon-tile" data-icon="bi-clock-history" title="Click to copy class name"><i class="bi bi-clock-history"></i><code>bi-clock-history</code></div>
+        <div class="cf-icon-tile" data-icon="bi-clock" title="Click to copy class name"><i class="bi bi-clock"></i><code>bi-clock</code></div>
+        <div class="cf-icon-tile" data-icon="bi-calendar" title="Click to copy class name"><i class="bi bi-calendar"></i><code>bi-calendar</code></div>
+        <div class="cf-icon-tile" data-icon="bi-check-circle" title="Click to copy class name"><i class="bi bi-check-circle"></i><code>bi-check-circle</code></div>
+        <div class="cf-icon-tile" data-icon="bi-check2" title="Click to copy class name"><i class="bi bi-check2"></i><code>bi-check2</code></div>
+        <div class="cf-icon-tile" data-icon="bi-x-circle" title="Click to copy class name"><i class="bi bi-x-circle"></i><code>bi-x-circle</code></div>
+        <div class="cf-icon-tile" data-icon="bi-exclamation-triangle" title="Click to copy class name"><i class="bi bi-exclamation-triangle"></i><code>bi-exclamation-triangle</code></div>
+        <div class="cf-icon-tile" data-icon="bi-info-circle" title="Click to copy class name"><i class="bi bi-info-circle"></i><code>bi-info-circle</code></div>
+        <div class="cf-icon-tile" data-icon="bi-question-circle" title="Click to copy class name"><i class="bi bi-question-circle"></i><code>bi-question-circle</code></div>
+        <div class="cf-icon-tile" data-icon="bi-graph-up" title="Click to copy class name"><i class="bi bi-graph-up"></i><code>bi-graph-up</code></div>
+        <div class="cf-icon-tile" data-icon="bi-bar-chart-line" title="Click to copy class name"><i class="bi bi-bar-chart-line"></i><code>bi-bar-chart-line</code></div>
+        <div class="cf-icon-tile" data-icon="bi-pie-chart" title="Click to copy class name"><i class="bi bi-pie-chart"></i><code>bi-pie-chart</code></div>
+        <div class="cf-icon-tile" data-icon="bi-activity" title="Click to copy class name"><i class="bi bi-activity"></i><code>bi-activity</code></div>
+        <div class="cf-icon-tile" data-icon="bi-heart-pulse" title="Click to copy class name"><i class="bi bi-heart-pulse"></i><code>bi-heart-pulse</code></div>
+        <div class="cf-icon-tile" data-icon="bi-table" title="Click to copy class name"><i class="bi bi-table"></i><code>bi-table</code></div>
+        <div class="cf-icon-tile" data-icon="bi-card-list" title="Click to copy class name"><i class="bi bi-card-list"></i><code>bi-card-list</code></div>
+        <div class="cf-icon-tile" data-icon="bi-kanban" title="Click to copy class name"><i class="bi bi-kanban"></i><code>bi-kanban</code></div>
+        <div class="cf-icon-tile" data-icon="bi-columns-gap" title="Click to copy class name"><i class="bi bi-columns-gap"></i><code>bi-columns-gap</code></div>
+        <div class="cf-icon-tile" data-icon="bi-layout-sidebar" title="Click to copy class name"><i class="bi bi-layout-sidebar"></i><code>bi-layout-sidebar</code></div>
+        <div class="cf-icon-tile" data-icon="bi-grid" title="Click to copy class name"><i class="bi bi-grid"></i><code>bi-grid</code></div>
+        <div class="cf-icon-tile" data-icon="bi-grid-3x3-gap" title="Click to copy class name"><i class="bi bi-grid-3x3-gap"></i><code>bi-grid-3x3-gap</code></div>
+        <div class="cf-icon-tile" data-icon="bi-window" title="Click to copy class name"><i class="bi bi-window"></i><code>bi-window</code></div>
+        <div class="cf-icon-tile" data-icon="bi-palette" title="Click to copy class name"><i class="bi bi-palette"></i><code>bi-palette</code></div>
+        <div class="cf-icon-tile" data-icon="bi-fonts" title="Click to copy class name"><i class="bi bi-fonts"></i><code>bi-fonts</code></div>
+        <div class="cf-icon-tile" data-icon="bi-type" title="Click to copy class name"><i class="bi bi-type"></i><code>bi-type</code></div>
+        <div class="cf-icon-tile" data-icon="bi-moon-stars" title="Click to copy class name"><i class="bi bi-moon-stars"></i><code>bi-moon-stars</code></div>
+        <div class="cf-icon-tile" data-icon="bi-sun" title="Click to copy class name"><i class="bi bi-sun"></i><code>bi-sun</code></div>
+        <div class="cf-icon-tile" data-icon="bi-brightness-high" title="Click to copy class name"><i class="bi bi-brightness-high"></i><code>bi-brightness-high</code></div>
+        <div class="cf-icon-tile" data-icon="bi-circle-half" title="Click to copy class name"><i class="bi bi-circle-half"></i><code>bi-circle-half</code></div>
+        <div class="cf-icon-tile" data-icon="bi-gear" title="Click to copy class name"><i class="bi bi-gear"></i><code>bi-gear</code></div>
+        <div class="cf-icon-tile" data-icon="bi-sliders" title="Click to copy class name"><i class="bi bi-sliders"></i><code>bi-sliders</code></div>
+        <div class="cf-icon-tile" data-icon="bi-toggles" title="Click to copy class name"><i class="bi bi-toggles"></i><code>bi-toggles</code></div>
+        <div class="cf-icon-tile" data-icon="bi-person" title="Click to copy class name"><i class="bi bi-person"></i><code>bi-person</code></div>
+        <div class="cf-icon-tile" data-icon="bi-people" title="Click to copy class name"><i class="bi bi-people"></i><code>bi-people</code></div>
+        <div class="cf-icon-tile" data-icon="bi-person-check" title="Click to copy class name"><i class="bi bi-person-check"></i><code>bi-person-check</code></div>
+        <div class="cf-icon-tile" data-icon="bi-person-gear" title="Click to copy class name"><i class="bi bi-person-gear"></i><code>bi-person-gear</code></div>
+        <div class="cf-icon-tile" data-icon="bi-bell" title="Click to copy class name"><i class="bi bi-bell"></i><code>bi-bell</code></div>
+        <div class="cf-icon-tile" data-icon="bi-envelope" title="Click to copy class name"><i class="bi bi-envelope"></i><code>bi-envelope</code></div>
+        <div class="cf-icon-tile" data-icon="bi-telephone" title="Click to copy class name"><i class="bi bi-telephone"></i><code>bi-telephone</code></div>
+        <div class="cf-icon-tile" data-icon="bi-whatsapp" title="Click to copy class name"><i class="bi bi-whatsapp"></i><code>bi-whatsapp</code></div>
+        <div class="cf-icon-tile" data-icon="bi-chat" title="Click to copy class name"><i class="bi bi-chat"></i><code>bi-chat</code></div>
+        <div class="cf-icon-tile" data-icon="bi-send" title="Click to copy class name"><i class="bi bi-send"></i><code>bi-send</code></div>
+        <div class="cf-icon-tile" data-icon="bi-globe" title="Click to copy class name"><i class="bi bi-globe"></i><code>bi-globe</code></div>
+        <div class="cf-icon-tile" data-icon="bi-translate" title="Click to copy class name"><i class="bi bi-translate"></i><code>bi-translate</code></div>
+        <div class="cf-icon-tile" data-icon="bi-download" title="Click to copy class name"><i class="bi bi-download"></i><code>bi-download</code></div>
+        <div class="cf-icon-tile" data-icon="bi-upload" title="Click to copy class name"><i class="bi bi-upload"></i><code>bi-upload</code></div>
+        <div class="cf-icon-tile" data-icon="bi-printer" title="Click to copy class name"><i class="bi bi-printer"></i><code>bi-printer</code></div>
+        <div class="cf-icon-tile" data-icon="bi-filter" title="Click to copy class name"><i class="bi bi-filter"></i><code>bi-filter</code></div>
+        <div class="cf-icon-tile" data-icon="bi-funnel" title="Click to copy class name"><i class="bi bi-funnel"></i><code>bi-funnel</code></div>
+        <div class="cf-icon-tile" data-icon="bi-plus" title="Click to copy class name"><i class="bi bi-plus"></i><code>bi-plus</code></div>
+        <div class="cf-icon-tile" data-icon="bi-plus-lg" title="Click to copy class name"><i class="bi bi-plus-lg"></i><code>bi-plus-lg</code></div>
+        <div class="cf-icon-tile" data-icon="bi-pencil" title="Click to copy class name"><i class="bi bi-pencil"></i><code>bi-pencil</code></div>
+        <div class="cf-icon-tile" data-icon="bi-trash" title="Click to copy class name"><i class="bi bi-trash"></i><code>bi-trash</code></div>
+        <div class="cf-icon-tile" data-icon="bi-three-dots" title="Click to copy class name"><i class="bi bi-three-dots"></i><code>bi-three-dots</code></div>
+        <div class="cf-icon-tile" data-icon="bi-chevron-down" title="Click to copy class name"><i class="bi bi-chevron-down"></i><code>bi-chevron-down</code></div>
+        <div class="cf-icon-tile" data-icon="bi-eye" title="Click to copy class name"><i class="bi bi-eye"></i><code>bi-eye</code></div>
+        <div class="cf-icon-tile" data-icon="bi-eye-slash" title="Click to copy class name"><i class="bi bi-eye-slash"></i><code>bi-eye-slash</code></div>
+        <div class="cf-icon-tile" data-icon="bi-lock" title="Click to copy class name"><i class="bi bi-lock"></i><code>bi-lock</code></div>
+        <div class="cf-icon-tile" data-icon="bi-key" title="Click to copy class name"><i class="bi bi-key"></i><code>bi-key</code></div>
+        <div class="cf-icon-tile" data-icon="bi-box-arrow-right" title="Click to copy class name"><i class="bi bi-box-arrow-right"></i><code>bi-box-arrow-right</code></div>
+        <div class="cf-icon-tile" data-icon="bi-box-arrow-in-right" title="Click to copy class name"><i class="bi bi-box-arrow-in-right"></i><code>bi-box-arrow-in-right</code></div>
+        <div class="cf-icon-tile" data-icon="bi-arrow-repeat" title="Click to copy class name"><i class="bi bi-arrow-repeat"></i><code>bi-arrow-repeat</code></div>
+        <div class="cf-icon-tile" data-icon="bi-arrow-clockwise" title="Click to copy class name"><i class="bi bi-arrow-clockwise"></i><code>bi-arrow-clockwise</code></div>
+        <div class="cf-icon-tile" data-icon="bi-star" title="Click to copy class name"><i class="bi bi-star"></i><code>bi-star</code></div>
+        <div class="cf-icon-tile" data-icon="bi-heart" title="Click to copy class name"><i class="bi bi-heart"></i><code>bi-heart</code></div>
+        <div class="cf-icon-tile" data-icon="bi-bookmark" title="Click to copy class name"><i class="bi bi-bookmark"></i><code>bi-bookmark</code></div>
+        <div class="cf-icon-tile" data-icon="bi-award" title="Click to copy class name"><i class="bi bi-award"></i><code>bi-award</code></div>
+        <div class="cf-icon-tile" data-icon="bi-patch-check" title="Click to copy class name"><i class="bi bi-patch-check"></i><code>bi-patch-check</code></div>
+        <div class="cf-icon-tile" data-icon="bi-tag" title="Click to copy class name"><i class="bi bi-tag"></i><code>bi-tag</code></div>
+        <div class="cf-icon-tile" data-icon="bi-bag" title="Click to copy class name"><i class="bi bi-bag"></i><code>bi-bag</code></div>
+        <div class="cf-icon-tile" data-icon="bi-cart" title="Click to copy class name"><i class="bi bi-cart"></i><code>bi-cart</code></div>
+        <div class="cf-icon-tile" data-icon="bi-currency-dollar" title="Click to copy class name"><i class="bi bi-currency-dollar"></i><code>bi-currency-dollar</code></div>
+        <div class="cf-icon-tile" data-icon="bi-qr-code" title="Click to copy class name"><i class="bi bi-qr-code"></i><code>bi-qr-code</code></div>
+        <div class="cf-icon-tile" data-icon="bi-upc-scan" title="Click to copy class name"><i class="bi bi-upc-scan"></i><code>bi-upc-scan</code></div>
+        <div class="cf-icon-tile" data-icon="bi-clipboard-check" title="Click to copy class name"><i class="bi bi-clipboard-check"></i><code>bi-clipboard-check</code></div>
+        <div class="cf-icon-tile" data-icon="bi-clipboard-data" title="Click to copy class name"><i class="bi bi-clipboard-data"></i><code>bi-clipboard-data</code></div>
+        <div class="cf-icon-tile" data-icon="bi-file-earmark-check" title="Click to copy class name"><i class="bi bi-file-earmark-check"></i><code>bi-file-earmark-check</code></div>
+        <div class="cf-icon-tile" data-icon="bi-file-text" title="Click to copy class name"><i class="bi bi-file-text"></i><code>bi-file-text</code></div>
+        <div class="cf-icon-tile" data-icon="bi-folder" title="Click to copy class name"><i class="bi bi-folder"></i><code>bi-folder</code></div>
+        <div class="cf-icon-tile" data-icon="bi-image" title="Click to copy class name"><i class="bi bi-image"></i><code>bi-image</code></div>
+        <div class="cf-icon-tile" data-icon="bi-camera" title="Click to copy class name"><i class="bi bi-camera"></i><code>bi-camera</code></div>
+        <div class="cf-icon-tile" data-icon="bi-mic" title="Click to copy class name"><i class="bi bi-mic"></i><code>bi-mic</code></div>
+        <div class="cf-icon-tile" data-icon="bi-database" title="Click to copy class name"><i class="bi bi-database"></i><code>bi-database</code></div>
+        <div class="cf-icon-tile" data-icon="bi-server" title="Click to copy class name"><i class="bi bi-server"></i><code>bi-server</code></div>
+        <div class="cf-icon-tile" data-icon="bi-hdd-stack" title="Click to copy class name"><i class="bi bi-hdd-stack"></i><code>bi-hdd-stack</code></div>
+        <div class="cf-icon-tile" data-icon="bi-diagram-3" title="Click to copy class name"><i class="bi bi-diagram-3"></i><code>bi-diagram-3</code></div>
+        <div class="cf-icon-tile" data-icon="bi-lightning" title="Click to copy class name"><i class="bi bi-lightning"></i><code>bi-lightning</code></div>
+        <div class="cf-icon-tile" data-icon="bi-wifi" title="Click to copy class name"><i class="bi bi-wifi"></i><code>bi-wifi</code></div>
+        <div class="cf-icon-tile" data-icon="bi-battery-half" title="Click to copy class name"><i class="bi bi-battery-half"></i><code>bi-battery-half</code></div>
+        <div class="cf-icon-tile" data-icon="bi-fuel-pump" title="Click to copy class name"><i class="bi bi-fuel-pump"></i><code>bi-fuel-pump</code></div>
+        <div class="cf-icon-tile" data-icon="bi-wrench" title="Click to copy class name"><i class="bi bi-wrench"></i><code>bi-wrench</code></div>
+        <div class="cf-icon-tile" data-icon="bi-cpu" title="Click to copy class name"><i class="bi bi-cpu"></i><code>bi-cpu</code></div>
+        <div class="cf-icon-tile" data-icon="bi-hdd" title="Click to copy class name"><i class="bi bi-hdd"></i><code>bi-hdd</code></div>
+        <div class="cf-icon-tile" data-icon="bi-usb" title="Click to copy class name"><i class="bi bi-usb"></i><code>bi-usb</code></div>
+        <div class="cf-icon-tile" data-icon="bi-bluetooth" title="Click to copy class name"><i class="bi bi-bluetooth"></i><code>bi-bluetooth</code></div>
+        <div class="cf-icon-tile" data-icon="bi-broadcast" title="Click to copy class name"><i class="bi bi-broadcast"></i><code>bi-broadcast</code></div>
+        <div class="cf-icon-tile" data-icon="bi-geo" title="Click to copy class name"><i class="bi bi-geo"></i><code>bi-geo</code></div>
+        <div class="cf-icon-tile" data-icon="bi-cursor" title="Click to copy class name"><i class="bi bi-cursor"></i><code>bi-cursor</code></div>
+    </div>
+    <div class="cf-toast-zone"><div class="toast align-items-center text-bg-success border-0" id="iconToast" role="alert"><div class="d-flex"><div class="toast-body" id="iconToastBody">Copied.</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div></div>
+
+  </main>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    const tiles = [...document.querySelectorAll('.cf-icon-tile')];
+    const countEl = document.getElementById('iconCount');
+    function filterIcons(q) {
+      let shown = 0;
+      tiles.forEach(t => { const hit = t.dataset.icon.includes(q); t.style.display = hit ? '' : 'none'; if (hit) shown++; });
+      countEl.textContent = shown + ' of ' + tiles.length + ' icons';
+    }
+    document.getElementById('iconSearch').addEventListener('input', e => filterIcons(e.target.value.trim().toLowerCase()));
+    tiles.forEach(t => t.addEventListener('click', async () => {
+      const cls = 'bi ' + t.dataset.icon;
+      try { await navigator.clipboard.writeText(cls); } catch (e) {}
+      document.getElementById('iconToastBody').textContent = 'Copied class: ' + cls;
+      bootstrap.Toast.getOrCreateInstance(document.getElementById('iconToast')).show();
+    }));
+    filterIcons('');
+  </script>
+</body>
+</html>

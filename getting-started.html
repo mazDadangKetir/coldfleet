@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting Started | ColdFleet</title>
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+  <!-- ColdFleet Sidebar -->
+  <aside class="cold-sidebar" id="coldSidebar">
+    <div class="brand-box">
+      <div class="brand-icon"><i class="bi bi-snow2"></i></div>
+      <div class="d-flex flex-column lh-1">
+        <span class="fs-5 fw-bold text-white tracking-wide">COLD<span style="color: #38bdf8;">FLEET</span></span>
+        <small class="text-secondary" style="font-size: 0.65rem;">Cold-Chain Fleet Operating System</small>
+      </div>
+    </div>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Fleet Monitoring</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="index.html"><i class="bi bi-speedometer2"></i><span>Fleet Telemetry</span></a>
+      <a class="nav-link" href="fleet-tracking.html"><i class="bi bi-geo-alt"></i><span>GPS Live Route</span></a>
+      <a class="nav-link" href="shipment-kanban.html"><i class="bi bi-box-seam"></i><span>e-PoD & Dispatch</span></a>
+    </nav>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Management</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="vehicle-list.html"><i class="bi bi-truck"></i><span>Vehicle List</span></a>
+      <a class="nav-link" href="reports.html"><i class="bi bi-bar-chart-line"></i><span>Reports</span></a>
+      <a class="nav-link" href="tracking-portal.html"><i class="bi bi-search"></i><span>Public Waybill Tracker</span></a>
+    </nav>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Documentation</div>
+    <nav class="nav flex-column">
+      <a class="nav-link active" href="getting-started.html"><i class="bi bi-rocket-takeoff"></i><span>Getting Started</span></a>
+      <a class="nav-link" href="elements.html"><i class="bi bi-grid-1x2"></i><span>Elements</span></a>
+      <a class="nav-link" href="icons.html"><i class="bi bi-palette"></i><span>Icons</span></a>
+      <a class="nav-link" href="typography-colors.html"><i class="bi bi-fonts"></i><span>Typography & Colors</span></a>
+    </nav>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">System</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="settings.html"><i class="bi bi-gear"></i><span>Settings</span></a>
+    </nav>
+    <div class="px-3 py-3 mt-2 border-top border-secondary border-opacity-25">
+      <a class="nav-link px-2" href="login.html"><i class="bi bi-box-arrow-right"></i><span>Log Out</span></a>
+    </div>
+  </aside>
+
+  <!-- Topbar -->
+  <header class="cold-topbar">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm btn-light border d-lg-none" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge text-bg-dark border border-secondary px-2 py-1"><i class="bi bi-shield-check text-info me-1"></i> WHO & GDP Cold-Chain Certified</span>
+        <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i class="bi bi-truck me-1"></i> 28 Fleet Units Operating</span>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <div class="d-none d-md-flex align-items-center gap-2 bg-light px-3 py-1 rounded border">
+        <i class="bi bi-clock-history text-secondary"></i>
+        <span class="fw-semibold small" id="liveClock">14:49:00 WIB</span>
+        <span class="badge" style="background: #0284c7;">Dispatch Center</span>
+      </div>
+      <button class="btn btn-sm btn-outline-secondary js-theme-toggle" type="button" aria-pressed="false" title="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+      <div class="dropdown">
+        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle gap-2 text-reset" data-bs-toggle="dropdown">
+          <div class="avatar-box bg-dark text-white rounded d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; font-size: 0.85rem;">AR</div>
+          <div class="d-none d-sm-block text-start lh-1">
+            <div class="fw-bold small">Arisman, S.Kom</div>
+            <small class="text-muted" style="font-size: 0.7rem;">Head of Fleet Operations</small>
+          </div>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="settings.html"><i class="bi bi-gear me-2"></i>Settings</a></li>
+          <li><a class="dropdown-item" href="getting-started.html"><i class="bi bi-journal-code me-2"></i>Documentation</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="login.html"><i class="bi bi-box-arrow-right me-2"></i>Log Out</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="cold-content">
+    <div class="mb-4">
+      <span class="badge bg-info-subtle text-info mb-2"><i class="bi bi-journal-code me-1"></i> Documentation</span>
+      <h1 class="h4 fw-bold mb-1">Getting Started</h1>
+      <p class="text-muted small mb-0">Install ColdFleet, run the Node.js starter, rebrand it, and replace the demo data with your fleet API.</p>
+    </div>
+
+    <div class="telemetry-card mb-3">
+      <div class="cf-section-title">1. Choose your version</div>
+      <div class="table-responsive"><table class="table align-middle mb-0">
+        <thead><tr><th>Folder</th><th>What it is</th><th>Run it</th></tr></thead>
+        <tbody>
+          <tr><td><code>HTML/</code></td><td>Static HTML, 13 pages, no build step</td><td>Open <code>index.html</code> or serve the folder</td></tr>
+          <tr><td><code>NodeJS_Starter/</code></td><td>Express + EJS starter, server-rendered from one data file</td><td><code>npm install && npm start</code></td></tr>
+          <tr><td><code>Source_SCSS_Vite/</code></td><td>SCSS source with Vite build</td><td><code>npm install && npm run dev</code></td></tr>
+        </tbody></table></div>
+      <p class="small text-muted mt-2 mb-0">Every library (Bootstrap, Bootstrap Icons, ApexCharts, Leaflet) and the Plus Jakarta Sans font are bundled locally — the template works fully offline. Map tiles are the only network requests.</p>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-12 col-xl-6"><div class="telemetry-card h-100">
+        <div class="cf-section-title">2. Run the Node.js starter</div>
+        <div class="cf-codeblock"><code>cd NodeJS_Starter
+npm install
+npm start
+# → http://localhost:3000</code></div>
+        <p class="small mt-2 mb-0">Routes: <code>/</code> telemetry, <code>/fleet-tracking</code>, <code>/shipment-kanban</code>, <code>/tracking-portal</code>, <code>/vehicle-list</code>, <code>/reports</code>, <code>/settings</code>, <code>/login</code>, plus the documentation pages. Unknown routes render the styled 404 page.</p>
+      </div></div>
+      <div class="col-12 col-xl-6"><div class="telemetry-card h-100">
+        <div class="cf-section-title">3. Folder structure</div>
+        <div class="cf-codeblock"><code>HTML/
+  index.html            Fleet Telemetry
+  fleet-tracking.html   GPS Live Route
+  shipment-kanban.html  e-PoD & Dispatch
+  tracking-portal.html  Public Waybill Tracker
+  vehicle-list.html     Vehicle List
+  reports.html          Compliance Reports
+  settings.html         Settings
+  login.html / 404.html Auth & error pages
+  getting-started.html  This guide
+  elements.html         Component showcase
+  icons.html            Icon gallery
+  typography-colors.html Type & palette
+  assets/css/app.css    Theme + dark mode
+  assets/js/main.js     Theme, maps, charts
+  assets/vendor/        Local libraries & fonts
+NodeJS_Starter/  Express + EJS (data/fleet.js)
+Source_SCSS_Vite/  SCSS + Vite source
+Documentation/   Standalone HTML documentation</code></div>
+      </div></div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-12 col-xl-6"><div class="telemetry-card h-100">
+        <div class="cf-section-title">4. Rebrand colors, logo, and text</div>
+        <p class="small">Colors live in CSS variables at the top of <code>assets/css/app.css</code> (SCSS: <code>src/scss/_variables.scss</code>). Dark-mode surfaces use the <code>--cf-*</code> variables — change them once and every page, chart, and map follows.</p>
+        <div class="cf-codeblock"><code>:root {
+  --fleet-navy: #0a192f;  /* sidebar */
+  --cryo-blue: #0284c7;   /* primary */
+  --cryo-cyan: #38bdf8;   /* accent */
+}</code></div>
+        <p class="small mt-2 mb-0">The brand block (snow icon + COLD<b>FLEET</b> wordmark) is plain HTML in the sidebar of each page — swap the icon class or text there. Page titles are ordinary <code>&lt;title&gt;</code> and <code>&lt;h1&gt;</code> text.</p>
+      </div></div>
+      <div class="col-12 col-xl-6"><div class="telemetry-card h-100">
+        <div class="cf-section-title">5. Replace the demo data</div>
+        <ul class="small mb-2">
+          <li><strong>HTML version:</strong> vehicle rows come from the <code>VEHICLES</code> array in <code>vehicle-list.html</code>; chart series sit at the top of each page script.</li>
+          <li><strong>Node starter:</strong> edit <code>data/fleet.js</code> — KPIs, fleet table, kanban columns, waybill, and route points render from that one module. Swap it for your database/API layer.</li>
+          <li><strong>Maps:</strong> routes are Leaflet polylines of <code>[lat, lng]</code> waypoints; tiles swap automatically between light and dark basemaps with the theme.</li>
+          <li><strong>Dark mode:</strong> stored in <code>localStorage</code> key <code>coldfleet-theme</code>; first visit follows <code>prefers-color-scheme</code>; Settings offers System / Light / Dark.</li>
+        </ul>
+        <p class="small text-muted mb-0">All demo data (drivers, waybills, temperatures) is fictional sample data.</p>
+      </div></div>
+    </div>
+
+    <div class="telemetry-card">
+      <div class="cf-section-title">6. Credits</div>
+      <div class="table-responsive"><table class="table align-middle mb-0">
+        <thead><tr><th>Component</th><th>Use</th><th>License</th></tr></thead>
+        <tbody>
+          <tr><td>Bootstrap 5.3</td><td>Layout & components</td><td>MIT</td></tr>
+          <tr><td>Bootstrap Icons 1.11.3</td><td>Icon font (see Icons page)</td><td>MIT</td></tr>
+          <tr><td>ApexCharts 3.46</td><td>Temperature & compliance charts</td><td>MIT</td></tr>
+          <tr><td>Leaflet 1.9.4</td><td>GPS maps & routes</td><td>BSD-2-Clause</td></tr>
+          <tr><td>OpenStreetMap / CARTO tiles</td><td>Map basemaps</td><td>ODbL / CARTO terms</td></tr>
+          <tr><td>Plus Jakarta Sans</td><td>Typography</td><td>SIL OFL 1.1</td></tr>
+          <tr><td>Express + EJS (starter)</td><td>Node.js starter server</td><td>MIT / Apache-2.0</td></tr>
+        </tbody></table></div>
+      <p class="small text-muted mt-2 mb-0">Full standalone documentation ships in the package at <code>Documentation/index.html</code>. Support: use the Envato item comments — replies in English within the included support period.</p>
+    </div>
+
+  </main>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
