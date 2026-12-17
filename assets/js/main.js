@@ -1,3 +1,112 @@
+// Theme (light / dark)
+// The initial theme is applied by a tiny inline script in <head> (before CSS
+// paints) from localStorage 'coldfleet-theme', falling back to the operating
+// system's prefers-color-scheme on the first visit. This module wires the
+// topbar toggle, the Settings appearance radios, ApexCharts recoloring, and
+// Leaflet tile swapping (light basemap <-> dark basemap).
+const ColdTheme = (() => {
+  const KEY = 'coldfleet-theme';
+  const charts = []; // { chart, kind }
+  const tileLayers = []; // { map, light, dark, current }
+
+  function current() {
+    return document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'dark' : 'light';
+  }
+  function syncToggleUI(theme) {
+    document.querySelectorAll('.js-theme-toggle').forEach(btn => {
+      const icon = btn.querySelector('i');
+      if (icon) icon.className = 'bi ' + (theme === 'dark' ? 'bi-sun' : 'bi-moon-stars');
+      btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+      btn.setAttribute('title', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    });
+    document.querySelectorAll('input[name="themePref"]').forEach(radio => {
+      if (radio.value === 'system') {
+        radio.checked = !localStorage.getItem(KEY);
+      } else {
+        radio.checked = localStorage.getItem(KEY) === radio.value;
+      }
+    });
+  }
+  function syncCharts(theme) {
+    charts.forEach(({ chart }) => {
+      chart.updateOptions({
+        theme: { mode: theme },
+        chart: { foreColor: theme === 'dark' ? '#c9d6e8' : '#373d3f' },
+        tooltip: { theme }
+      }, false, false);
+    });
+  }
+  function syncTiles(theme) {
+    // Basemap recoloring is handled by CSS filter on .leaflet-tile-pane.
+  }
+  function apply(theme, persist) {
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    if (persist) { try { localStorage.setItem(KEY, theme); } catch (e) {} }
+    syncToggleUI(theme);
+    syncCharts(theme);
+    syncTiles(theme);
+  }
+  function applyPreference(pref) {
+    if (pref === 'system') {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      apply(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', false);
+    } else {
+      apply(pref, true);
+    }
+  }
+  function register(chart, kind) {
+    charts.push({ chart, kind });
+    chart.updateOptions({
+      theme: { mode: current() },
+      chart: { foreColor: current() === 'dark' ? '#c9d6e8' : '#373d3f' },
+      tooltip: { theme: current() }
+    }, false, false);
+  }
+  function init() {
+    syncToggleUI(current());
+    document.querySelectorAll('.js-theme-toggle').forEach(btn => {
+      btn.addEventListener('click', () => apply(current() === 'dark' ? 'light' : 'dark', true));
+    });
+    document.querySelectorAll('input[name="themePref"]').forEach(radio => {
+      radio.addEventListener('change', () => applyPreference(radio.value));
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+      if (!localStorage.getItem(KEY)) apply(e.matches ? 'dark' : 'light', false);
+    });
+    window.addEventListener('storage', e => {
+      if (e.key === KEY) apply(e.newValue === 'dark' ? 'dark' : 'light', false);
+    });
+  }
+  return { current, apply, register, init, _tileLayers: tileLayers, _syncTiles: syncTiles };
+})();
+
+// Leaflet tile helper: light basemap in light mode, dark basemap in dark
+// mode. Tiles are the only network requests the template makes; every
+// library, font, and image is bundled locally so the layout, charts, and
+// route lines still render when tiles cannot load.
+const ColdFleetMap = (() => {
+  // One basemap for both themes: OpenStreetMap HOT tiles. In dark mode the
+  // tile pane is recolored with a CSS filter (see app.css), so the map
+  // matches the dark UI without a second tile provider or API key.
+  function addTiles(map) {
+    if (typeof L === 'undefined') return null;
+    const vendorBase = (document.querySelector('script[src$="leaflet.js"]') || {}).src || '';
+    return L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      errorTileUrl: vendorBase.replace(/leaflet\.js$/, 'images/tile-fallback.png'),
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+  }
+  return { addTiles };
+})();
+
+// Expose for page inline scripts (required when this file is an ES module
+// in the Vite build; harmless in the classic-script builds).
+window.ColdTheme = ColdTheme;
+window.ColdFleetMap = ColdFleetMap;
+
+document.addEventListener('DOMContentLoaded', () => ColdTheme.init());
+
 document.addEventListener('DOMContentLoaded', () => {
   // Mobile Sidebar Toggle
   const toggleBtn = document.getElementById('sidebarToggle');
@@ -21,16 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const mapContainer = document.getElementById('fleetLiveMap');
   if (mapContainer && typeof L !== 'undefined') {
     const map = L.map('fleetLiveMap').setView([-6.2297, 106.8295], 11);
-    /* L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-	  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-	  subdomains: 'abcd',
-	  maxZoom: 19
-	}).addTo(map);
-	*/
-	L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
-	  attribution: '&copy; OpenStreetMap contributors',
-	  maxZoom: 19
-	}).addTo(map);
+	ColdFleetMap.addTiles(map);
 
     // Road-following route for TRK-801: Marunda → Cakung–Cilincing → JORR
     // southbound → Pondok Indah → Jakarta–Serpong toll → BSD. Same corridor
@@ -109,9 +209,10 @@ document.addEventListener('DOMContentLoaded', () => {
           labels: { formatter: val => val.toFixed(0) + '°C' }
         }
       ],
-      tooltip: { theme: 'light', y: { formatter: val => `${val}°C` } }
+      tooltip: { theme: ColdTheme.current(), y: { formatter: val => `${val}°C` } }
     });
     tempChart.render();
+    ColdTheme.register(tempChart, 'temp');
 
     // Live drift so the trace behaves like a real sensor feed: wider steps
     // keep the undulation visible, clamped inside the displayed standard

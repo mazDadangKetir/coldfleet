@@ -4,13 +4,125 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Command Center & Fleet Telemetry | ColdFleet</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/apexcharts@3.46.0/dist/apexcharts.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="assets/vendor/apexcharts.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="assets/vendor/apexcharts.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="assets/vendor/apexcharts.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="assets/vendor/apexcharts.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="assets/vendor/apexcharts.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="assets/vendor/apexcharts.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="assets/vendor/apexcharts.css">
   <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>
@@ -24,19 +136,32 @@
         <small class="text-secondary" style="font-size: 0.65rem;">Cold-Chain Fleet Operating System</small>
       </div>
     </div>
-
     <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Fleet Monitoring</div>
     <nav class="nav flex-column">
       <a class="nav-link active" href="index.html"><i class="bi bi-speedometer2"></i><span>Fleet Telemetry</span></a>
       <a class="nav-link" href="fleet-tracking.html"><i class="bi bi-geo-alt"></i><span>GPS Live Route</span></a>
       <a class="nav-link" href="shipment-kanban.html"><i class="bi bi-box-seam"></i><span>e-PoD & Dispatch</span></a>
     </nav>
-
-    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Public & Tools</div>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Management</div>
     <nav class="nav flex-column">
+      <a class="nav-link" href="vehicle-list.html"><i class="bi bi-truck"></i><span>Vehicle List</span></a>
+      <a class="nav-link" href="reports.html"><i class="bi bi-bar-chart-line"></i><span>Reports</span></a>
       <a class="nav-link" href="tracking-portal.html"><i class="bi bi-search"></i><span>Public Waybill Tracker</span></a>
-      <a class="nav-link" href="Documentation/index.html"><i class="bi bi-journal-code"></i><span>Documentation</span></a>
     </nav>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Documentation</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="getting-started.html"><i class="bi bi-rocket-takeoff"></i><span>Getting Started</span></a>
+      <a class="nav-link" href="elements.html"><i class="bi bi-grid-1x2"></i><span>Elements</span></a>
+      <a class="nav-link" href="icons.html"><i class="bi bi-palette"></i><span>Icons</span></a>
+      <a class="nav-link" href="typography-colors.html"><i class="bi bi-fonts"></i><span>Typography & Colors</span></a>
+    </nav>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">System</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="settings.html"><i class="bi bi-gear"></i><span>Settings</span></a>
+    </nav>
+    <div class="px-3 py-3 mt-2 border-top border-secondary border-opacity-25">
+      <a class="nav-link px-2" href="login.html"><i class="bi bi-box-arrow-right"></i><span>Log Out</span></a>
+    </div>
   </aside>
 
   <!-- Topbar -->
@@ -56,6 +181,7 @@
         <span class="badge" style="background: #0284c7;">Dispatch Center</span>
       </div>
 
+      <button class="btn btn-sm btn-outline-secondary js-theme-toggle" type="button" aria-pressed="false" title="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
       <div class="dropdown">
         <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle gap-2 text-reset" data-bs-toggle="dropdown">
           <div class="avatar-box bg-dark text-white rounded d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; font-size: 0.85rem;">
@@ -66,6 +192,12 @@
             <small class="text-muted" style="font-size: 0.7rem;">Head of Fleet Operations</small>
           </div>
         </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="settings.html"><i class="bi bi-gear me-2"></i>Settings</a></li>
+          <li><a class="dropdown-item" href="getting-started.html"><i class="bi bi-journal-code me-2"></i>Documentation</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="login.html"><i class="bi bi-box-arrow-right me-2"></i>Log Out</a></li>
+        </ul>
       </div>
     </div>
   </header>
@@ -217,9 +349,9 @@
     </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.46.0/dist/apexcharts.min.js"></script>
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/leaflet.js"></script>
+  <script src="assets/vendor/apexcharts.min.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

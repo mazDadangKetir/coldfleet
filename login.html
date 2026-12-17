@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In | ColdFleet</title>
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <div class="cf-login-wrap">
+    <div class="cf-login-card">
+      <div class="d-flex justify-content-between align-items-start mb-4">
+        <div class="d-flex align-items-center gap-2">
+          <div style="width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg, #0284c7, #38bdf8); color: #fff; font-size: 1.2rem;"><i class="bi bi-snow2"></i></div>
+          <div class="lh-1"><div class="fw-bold fs-5">COLD<span style="color: #0284c7;">FLEET</span></div><small class="text-muted">Cold-Chain Fleet Operating System</small></div>
+        </div>
+        <button class="btn btn-sm btn-outline-secondary js-theme-toggle" type="button" aria-pressed="false" title="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+      </div>
+      <h1 class="h5 fw-bold mb-1">Sign in to Dispatch Center</h1>
+      <p class="text-muted small mb-4">Demo sign-in — any email and password continue to the dashboard.</p>
+      <form id="loginForm">
+        <div class="mb-3"><label class="form-label fw-semibold small" for="loginEmail">Email</label><input type="email" class="form-control" id="loginEmail" value="ops@coldfleet.example" required></div>
+        <div class="mb-3"><label class="form-label fw-semibold small" for="loginPassword">Password</label>
+          <div class="input-group"><input type="password" class="form-control" id="loginPassword" value="coldfleet-demo" required><button class="btn btn-outline-secondary" type="button" id="togglePassword" aria-label="Show password"><i class="bi bi-eye"></i></button></div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div class="form-check"><input class="form-check-input" type="checkbox" id="rememberMe" checked><label class="form-check-label small" for="rememberMe">Remember me</label></div>
+          <a href="#" class="small text-decoration-none">Forgot password?</a>
+        </div>
+        <button class="btn w-100 text-white fw-bold py-2" style="background: #0284c7;" type="submit"><i class="bi bi-box-arrow-in-right me-1"></i> Sign In</button>
+      </form>
+      <div class="text-center mt-4"><a href="tracking-portal.html" class="small text-decoration-none"><i class="bi bi-search me-1"></i> Track a shipment without signing in</a></div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.getElementById('togglePassword').addEventListener('click', () => {
+      const pw = document.getElementById('loginPassword');
+      const show = pw.type === 'password';
+      pw.type = show ? 'text' : 'password';
+      document.querySelector('#togglePassword i').className = 'bi ' + (show ? 'bi-eye-slash' : 'bi-eye');
+    });
+    document.getElementById('loginForm').addEventListener('submit', e => { e.preventDefault(); window.location.href = 'index.html'; });
+  </script>
+</body>
+</html>
