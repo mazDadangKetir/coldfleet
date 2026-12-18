@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>e-PoD & Consignment Dispatch Kanban | ColdFleet — Lite</title>
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+  <!-- ColdFleet Sidebar -->
+  <aside class="cold-sidebar" id="coldSidebar">
+    <div class="brand-box">
+      <div class="brand-icon"><i class="bi bi-snow2"></i></div>
+      <div class="d-flex flex-column lh-1">
+        <span class="fs-5 fw-bold text-white tracking-wide">COLD<span style="color: #38bdf8;">FLEET</span> <span class="badge" style="background:#f59e0b;color:#111;font-size:0.55rem;vertical-align:middle;">LITE</span></span>
+        <small class="text-secondary" style="font-size: 0.65rem;">Cold-Chain Fleet Operating System</small>
+      </div>
+    </div>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Fleet Monitoring</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="index.html"><i class="bi bi-speedometer2"></i><span>Fleet Telemetry</span></a>
+      <a class="nav-link" href="fleet-tracking.html"><i class="bi bi-geo-alt"></i><span>GPS Live Route</span></a>
+      <a class="nav-link active" href="shipment-kanban.html"><i class="bi bi-box-seam"></i><span>e-PoD & Dispatch</span></a>
+    </nav>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Management</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="tracking-portal.html"><i class="bi bi-search"></i><span>Public Waybill Tracker</span></a>
+    </nav>
+    
+    
+    <div class="px-3 py-3 mt-2 border-top border-secondary border-opacity-25">
+      <a class="nav-link px-2" href="login.html"><i class="bi bi-box-arrow-right"></i><span>Log Out</span></a>
+    </div>
+  </aside>
+
+  <!-- Topbar -->
+  <header class="cold-topbar">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm btn-light border d-lg-none" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
+      <h1 class="h6 fw-bold mb-0">Dispatch & Electronic Proof of Delivery (e-PoD)</h1>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-sm btn-outline-secondary js-theme-toggle" type="button" aria-pressed="false" title="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+      <button class="btn btn-sm text-white fw-bold px-3" style="background: #0284c7;" onclick="alert('New Dispatch Form Opened.');">
+      <i class="bi bi-plus-lg me-1"></i> Release Waybill (AWB)
+      </button>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="cold-content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="h4 fw-bold mb-1">Dispatch Flow & e-PoD Temperature Verification</h1>
+        <p class="text-muted small mb-0">Monitor the shipment process from warehouse pre-cooling and the trip through to the recipient's digital signature.</p>
+      </div>
+    </div>
+
+    <!-- 4 Kanban Columns -->
+    <div class="row g-3">
+      <!-- Col 1 -->
+      <div class="col-12 col-md-6 col-xl-3">
+        <div class="p-3 bg-white rounded border h-100" data-kanban-col>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-bold small text-secondary">1. PRE-COOLING BOX</span>
+            <span class="badge bg-secondary js-card-count">2</span>
+          </div>
+          <div class="p-3 mb-2 rounded border bg-light shipment-card">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="badge bg-primary-subtle text-primary">AWB-8901</span>
+              <small class="text-muted">Target -20°C</small>
+            </div>
+            <strong class="d-block mb-1">Vaksin Campak (800 Vial)</strong>
+            <small class="text-muted d-block mb-2">Truck TRK-809 • Marunda Warehouse</small>
+            <span class="temp-badge deep-frozen">-19.5°C (Stabilising)</span>
+          </div>
+          <div class="p-3 mb-2 rounded border bg-light shipment-card">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="badge bg-primary-subtle text-primary">AWB-8907</span>
+              <small class="text-muted">Target +4°C</small>
+            </div>
+            <strong class="d-block mb-1">Insulin Glargine (1,200 Pen)</strong>
+            <small class="text-muted d-block mb-2">Truck TRK-810 • Marunda Warehouse</small>
+            <span class="temp-badge chilled">+4.6°C (Stabilising)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 2 -->
+      <div class="col-12 col-md-6 col-xl-3">
+        <div class="p-3 bg-white rounded border h-100" data-kanban-col>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-bold small text-primary">2. IN-TRANSIT (ON-ROUTE)</span>
+            <span class="badge bg-primary js-card-count">3</span>
+          </div>
+          <div class="p-3 mb-2 rounded border bg-light shipment-card" style="border-left: 4px solid #0284c7 !important;">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="badge bg-info-subtle text-info">AWB-8872</span>
+              <small class="text-muted">Temperature OK</small>
+            </div>
+            <strong class="d-block mb-1">Frozen Beef Cut (2.5 Ton)</strong>
+            <small class="text-muted d-block mb-2">Truck TRK-801 • JORR South → BSD</small>
+            <span class="temp-badge deep-frozen">-21.4°C</span>
+          </div>
+          <div class="p-3 mb-2 rounded border bg-light shipment-card" style="border-left: 4px solid #0284c7 !important;">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="badge bg-info-subtle text-info">AWB-8875</span>
+              <small class="text-muted">Temperature OK</small>
+            </div>
+            <strong class="d-block mb-1">Susu UHT & Keju (900 Karton)</strong>
+            <small class="text-muted d-block mb-2">Truck TRK-802 • Tol Jagorawi</small>
+            <span class="temp-badge chilled">+2.8°C</span>
+          </div>
+          <div class="p-3 mb-2 rounded border bg-light shipment-card" style="border-left: 4px solid #0284c7 !important;">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="badge bg-info-subtle text-info">AWB-8868</span>
+              <small class="text-muted">Temperature OK</small>
+            </div>
+            <strong class="d-block mb-1">Ayam Beku Utuh (1.8 Ton)</strong>
+            <small class="text-muted d-block mb-2">Truck TRK-803 • Tol Cipularang</small>
+            <span class="temp-badge deep-frozen">-19.8°C</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 3 -->
+      <div class="col-12 col-md-6 col-xl-3">
+        <div class="p-3 bg-white rounded border h-100" data-kanban-col>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-bold small text-warning">3. UNLOADING AT STORE</span>
+            <span class="badge bg-warning text-dark js-card-count">2</span>
+          </div>
+          <div class="p-3 mb-2 rounded border bg-light shipment-card" style="border-left: 4px solid #f59e0b !important;">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="badge bg-warning-subtle text-warning">AWB-8850</span>
+              <small class="text-warning fw-bold">Door Open</small>
+            </div>
+            <strong class="d-block mb-1">Fresh Salmon Fillet</strong>
+            <small class="text-muted d-block mb-2">Truck TRK-805 • Grand Lucky SCBD</small>
+            <span class="temp-badge warning">+6.1°C</span>
+          </div>
+          <div class="p-3 mb-2 rounded border bg-light shipment-card" style="border-left: 4px solid #f59e0b !important;">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="badge bg-warning-subtle text-warning">AWB-8846</span>
+              <small class="text-muted">Unloading 40%</small>
+            </div>
+            <strong class="d-block mb-1">Sayuran Hidroponik (320 Box)</strong>
+            <small class="text-muted d-block mb-2">Truck TRK-806 • Farmers Market Bintaro</small>
+            <span class="temp-badge chilled">+4.2°C</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 4 -->
+      <div class="col-12 col-md-6 col-xl-3">
+        <div class="p-3 bg-white rounded border h-100" data-kanban-col>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-bold small text-success">4. e-PoD COMPLETED</span>
+            <span class="badge bg-success js-card-count">3</span>
+          </div>
+          <div class="p-3 mb-2 rounded border bg-light shipment-card" style="border-left: 4px solid #10b981 !important;">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="badge bg-success-subtle text-success">AWB-8819</span>
+              <small class="text-success fw-bold">Signed & Cleared</small>
+            </div>
+            <strong class="d-block mb-1">Es Krim Haagen Dazs</strong>
+            <small class="text-muted d-block mb-2">Received by: Mr. Budi (at 13:10)</small>
+            <span class="temp-badge deep-frozen">Temperature Log Passed Audit</span>
+          </div>
+          <div class="p-3 mb-2 rounded border bg-light shipment-card" style="border-left: 4px solid #10b981 !important;">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="badge bg-success-subtle text-success">AWB-8827</span>
+              <small class="text-success fw-bold">Signed & Cleared</small>
+            </div>
+            <strong class="d-block mb-1">Keju Mozzarella (450 Kg)</strong>
+            <small class="text-muted d-block mb-2">Received by: Ms. Rina (at 11:42)</small>
+            <span class="temp-badge chilled">+3.1°C at Handover</span>
+          </div>
+          <div class="p-3 mb-2 rounded border bg-light shipment-card" style="border-left: 4px solid #10b981 !important;">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="badge bg-success-subtle text-success">AWB-8812</span>
+              <small class="text-success fw-bold">Signed & Cleared</small>
+            </div>
+            <strong class="d-block mb-1">Yogurt Drink (1,000 Botol)</strong>
+            <small class="text-muted d-block mb-2">Received by: Mr. Dedi (at 10:15)</small>
+            <span class="temp-badge chilled">+2.9°C at Handover</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shift summary -->
+    <div class="row g-3 mt-1">
+      <div class="col-12 col-xl-8">
+        <div class="telemetry-card h-100">
+          <h5 class="fw-bold mb-3">Temperature Excursion Log (This Shift)</h5>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead class="table-light text-secondary" style="font-size: 0.72rem;">
+                <tr><th>TIME</th><th>AWB</th><th>EVENT</th><th>PEAK TEMP</th><th>STATUS</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>14:22</td><td>AWB-8850</td><td>Door open &gt; 8 min during unloading</td><td>+6.1°C</td><td><span class="badge bg-warning-subtle text-warning">Monitoring</span></td></tr>
+                <tr><td>12:05</td><td>AWB-8868</td><td>Defrost cycle completed</td><td>-18.9°C</td><td><span class="badge bg-success-subtle text-success">Recovered</span></td></tr>
+                <tr><td>09:47</td><td>AWB-8872</td><td>Brief door sensor check at toll gate</td><td>-20.6°C</td><td><span class="badge bg-success-subtle text-success">Recovered</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-xl-4">
+        <div class="telemetry-card h-100">
+          <h5 class="fw-bold mb-3">Dispatch Summary</h5>
+          <div class="d-flex justify-content-between py-2 border-bottom"><span class="text-muted small">Waybills today</span><strong>10</strong></div>
+          <div class="d-flex justify-content-between py-2 border-bottom"><span class="text-muted small">e-PoD completed</span><strong>3</strong></div>
+          <div class="d-flex justify-content-between py-2 border-bottom"><span class="text-muted small">On-time arrivals</span><strong>100%</strong></div>
+          <div class="d-flex justify-content-between py-2"><span class="text-muted small">Open excursions</span><strong class="text-warning">1</strong></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
