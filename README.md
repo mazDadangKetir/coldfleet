@@ -58,4 +58,4 @@ All demo data — drivers, waybills, temperatures, routes — is fictional sampl
 
 ## License
 
-Single End-User License — see `LICENSE`. One end product per license.
+Havenara Commercial License — see `LICENSE.md`. Regular License: one end product. Extended License: multiple end products. Redistribution of the template source is not permitted under either license.
