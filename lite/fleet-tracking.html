@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPS Live Route & Fleet Tracking | ColdFleet — Lite</title>
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <script>
+    // Apply the saved theme before first paint (no flash). Falls back to the
+    // operating system's prefers-color-scheme on the first visit.
+    (function () {
+      try {
+        var t = localStorage.getItem('coldfleet-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230284c7'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ECF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <style>
+    .tracking-map-wrapper {
+      /* Full-bleed: bleed past the content padding so the map touches the
+         edges instead of floating inside grey margins. */
+      margin: 0 -1.5rem -1.5rem;
+      height: calc(100vh - 196px);
+      min-height: 520px;
+      overflow: hidden;
+      position: relative;
+    }
+    #fullscreenFleetMap {
+      width: 100%;
+      height: 100%;
+    }
+    .fleet-overlay-card {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      width: 320px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      border: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ColdFleet Sidebar -->
+  <aside class="cold-sidebar" id="coldSidebar">
+    <div class="brand-box">
+      <div class="brand-icon"><i class="bi bi-snow2"></i></div>
+      <div class="d-flex flex-column lh-1">
+        <span class="fs-5 fw-bold text-white tracking-wide">COLD<span style="color: #38bdf8;">FLEET</span> <span class="badge" style="background:#f59e0b;color:#111;font-size:0.55rem;vertical-align:middle;">LITE</span></span>
+        <small class="text-secondary" style="font-size: 0.65rem;">Cold-Chain Fleet Operating System</small>
+      </div>
+    </div>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Fleet Monitoring</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="index.html"><i class="bi bi-speedometer2"></i><span>Fleet Telemetry</span></a>
+      <a class="nav-link active" href="fleet-tracking.html"><i class="bi bi-geo-alt"></i><span>GPS Live Route</span></a>
+      <a class="nav-link" href="shipment-kanban.html"><i class="bi bi-box-seam"></i><span>e-PoD & Dispatch</span></a>
+    </nav>
+    <div class="px-3 pt-3 pb-1 text-uppercase text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 0.08em;">Management</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="tracking-portal.html"><i class="bi bi-search"></i><span>Public Waybill Tracker</span></a>
+    </nav>
+    
+    
+    <div class="px-3 py-3 mt-2 border-top border-secondary border-opacity-25">
+      <a class="nav-link px-2" href="login.html"><i class="bi bi-box-arrow-right"></i><span>Log Out</span></a>
+    </div>
+  </aside>
+
+  <!-- Topbar -->
+  <header class="cold-topbar">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm btn-light border d-lg-none" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge text-bg-dark border border-secondary px-2 py-1"><i class="bi bi-shield-check text-info me-1"></i> WHO & GDP Cold-Chain Certified</span>
+        <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i class="bi bi-truck me-1"></i> Satellite Route Monitoring Mode Active</span>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-3">
+      <div class="d-none d-md-flex align-items-center gap-2 bg-light px-3 py-1 rounded border">
+        <i class="bi bi-clock-history text-secondary"></i>
+        <span class="fw-semibold small" id="liveClock">14:49:00 WIB</span>
+        <span class="badge" style="background: #0284c7;">Dispatch Center</span>
+      </div>
+
+      <button class="btn btn-sm btn-outline-secondary js-theme-toggle" type="button" aria-pressed="false" title="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+      <div class="dropdown">
+        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle gap-2 text-reset" data-bs-toggle="dropdown">
+          <div class="avatar-box bg-dark text-white rounded d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; font-size: 0.85rem;">
+            AR
+          </div>
+          <div class="d-none d-sm-block text-start lh-1">
+            <div class="fw-bold small">Arisman, S.Kom</div>
+            <small class="text-muted" style="font-size: 0.7rem;">Head of Fleet Operations</small>
+          </div>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="login.html"><i class="bi bi-box-arrow-right me-2"></i>Log Out</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="cold-content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+      <div>
+        <h1 class="h4 fw-bold mb-1">GPS Live Fleet Tracking</h1>
+        <p class="text-muted small mb-0">Monitor road position movements, speed limits, and temperature stability at every point along the route.</p>
+      </div>
+      <div class="d-flex gap-2">
+        <select class="form-select form-select-sm" style="width: 170px;">
+          <option selected>All Regions</option>
+          <option>Jabodetabek</option>
+          <option>Jawa Barat</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="tracking-map-wrapper">
+      <div id="fullscreenFleetMap"></div>
+      <div class="fleet-overlay-card p-3">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="badge bg-primary-subtle text-primary">Focused Fleet: TRK-801</span>
+          <span class="badge bg-success">Moving (62 km/h)</span>
+        </div>
+        <div class="fw-bold">Route: Marunda Warehouse → BSD Tangerang Retail</div>
+        <div class="d-flex justify-content-between mt-3 border-top pt-2">
+          <div>
+            <small class="text-muted d-block">Cargo Temperature</small>
+            <strong class="text-primary">-21.4°C</strong>
+          </div>
+          <div>
+            <small class="text-muted d-block">Reefer Engine Fuel</small>
+            <strong>84%</strong>
+          </div>
+          <div>
+            <small class="text-muted d-block">ETA</small>
+            <strong>16:30 WIB</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/leaflet.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Initialize the map for the tracking page with OpenStreetMap HOT
+    const fullMap = L.map('fullscreenFleetMap', { zoomControl: false }).setView([-6.22, 106.85], 11);
+    ColdFleetMap.addTiles(fullMap);
+    L.control.zoom({ position: 'bottomleft' }).addTo(fullMap);
+
+    // Road-following route: Marunda → Cakung–Cilincing → Jakarta Outer Ring
+    // Road (JORR) southbound → Pondok Indah → Jakarta–Serpong toll → BSD.
+    // Waypoints trace the toll-road corridor so the line follows real roads
+    // instead of cutting diagonally across city blocks.
+    const routePoints = [
+      [-6.1095, 106.9433], // Marunda Warehouse
+      [-6.1240, 106.9390], // Jl. Marunda Raya
+      [-6.1430, 106.9340], // Cakung–Cilincing toll entry
+      [-6.1620, 106.9290],
+      [-6.1790, 106.9210], // JORR Cakung interchange
+      [-6.1930, 106.9080],
+      [-6.2070, 106.8930], // JORR Cipinang
+      [-6.2220, 106.8810],
+      [-6.2380, 106.8760], // TMII / Kampung Rambutan corridor
+      [-6.2560, 106.8730],
+      [-6.2730, 106.8640], // JORR south segment
+      [-6.2880, 106.8500],
+      [-6.2960, 106.8320], // Pondok Indah interchange
+      [-6.2980, 106.8100],
+      [-6.2940, 106.7880], // Ulujami
+      [-6.2900, 106.7640], // Jakarta–Serpong toll
+      [-6.2880, 106.7380],
+      [-6.2890, 106.7120], // Pondok Aren
+      [-6.2920, 106.6880],
+      [-6.2960, 106.6650]  // BSD Retail
+    ];
+    const truckIndex = 11; // TRK-801 currently on the JORR south segment
+    // Travelled portion (solid) and remaining route (dashed)
+    L.polyline(routePoints.slice(0, truckIndex + 1), { color: '#0284c7', weight: 5 }).addTo(fullMap);
+    L.polyline(routePoints.slice(truckIndex), { color: '#0284c7', weight: 5, dashArray: '8 8', opacity: 0.65 }).addTo(fullMap);
+    L.marker(routePoints[0]).addTo(fullMap).bindPopup('<b>Marunda Warehouse</b><br>Departure hub');
+    L.marker(routePoints[routePoints.length - 1]).addTo(fullMap).bindPopup('<b>BSD Retail</b><br>Destination — ETA 16:30 WIB');
+    fullMap.fitBounds(L.latLngBounds(routePoints), { padding: [40, 40] });
+
+    // Truck Marker (positioned on the route, JORR south segment)
+    const truckIcon = L.divIcon({
+      html: '<div style="background:#0ea5e9; color:white; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid white; box-shadow:0 2px 6px rgba(0,0,0,0.3);">🚚</div>',
+      className: '',
+      iconSize: [32, 32]
+    });
+    L.marker(routePoints[truckIndex], { icon: truckIcon })
+      .addTo(fullMap)
+      .bindPopup('<b>TRK-801</b><br>Cargo Temperature: -21.4°C (Stable)<br>Driver: Surya Atmaja<br>Position: JORR South, 62 km/h')
+      .openPopup();
+  </script>
+</body>
+</html>
